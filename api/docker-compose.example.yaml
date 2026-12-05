@@ -1,0 +1,18 @@
+name: kakebook
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: pgs
+    environment:
+      POSTGRES_DB: pgs
+      POSTGRES_USER: kakebook
+      POSTGRES_PASSWORD: # YOUR POSTGRES PASSWORD HERE
+      TZ: "Asia/Ho_Chi_Minh"
+    ports:
+      - "2345:5432"
+    volumes:
+      - pgs_data:/var/lib/postgresql
+
+volumes:
+  pgs_data:
